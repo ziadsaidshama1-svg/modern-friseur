@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Friseur — Onepage</title>
+  <meta name="description" content="Modern Friseur: Haarschnitte, Colorationen & Styling. Online Termin, transparente Preise, modernes Ambiente." />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#111827;
+      --muted:#9ca3af;
+      --text:#e5e7eb;
+      --brand:#8b5cf6;
+      --brand2:#22c55e;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius:16px;
+      --max:1100px;
+      --pad: clamp(16px, 3vw, 28px);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 20% -10%, rgba(139,92,246,.35), transparent 55%),
+        radial-gradient(900px 700px at 110% 30%, rgba(34,197,94,.20), transparent 55%),
+        linear-gradient(180deg, #070a12, var(--bg));
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 var(--pad)}
+    .btn{
+      display:inline-flex; gap:.6rem; align-items:center; justify-content:center;
+      padding:.85rem 1.05rem; border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.06);
+      color:var(--text); text-decoration:none; font-weight:600;
+      transition:.2s transform, .2s background, .2s border-color;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.14)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(139,92,246,.95), rgba(34,197,94,.75));
+      border-color: transparent;
+      box-shadow: 0 10px 35px rgba(139,92,246,.25);
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, rgba(139,92,246,1), rgba(34,197,94,.85))}
+    .badge{
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.45rem .7rem; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.55);
+      color: var(--muted);
+      font-size:.9rem;
+    }
+    .badge .dot{
+      width:.55rem; height:.55rem; border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 4px rgba(139,92,246,.12);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7,10,18,.55);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: .85rem 0;
+      gap: 1rem;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.7rem; text-decoration:none;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(139,92,246,1), rgba(34,197,94,.85));
+      box-shadow: 0 14px 40px rgba(139,92,246,.28);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 40%);
+      transform: rotate(25deg);
+      opacity:.35;
+    }
+    .brand strong{letter-spacing:.2px}
+    nav ul{
+      list-style:none; display:flex; gap: .9rem; padding:0; margin:0;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none; color:var(--muted);
+      padding:.55rem .75rem; border-radius:999px;
+      border:1px solid transparent;
+      transition:.2s background, .2s color, .2s border-color;
+      font-weight:600; font-size:.95rem;
+    }
+    nav a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      border-color: var(--border);
+    }
+    .nav-right{display:flex; gap:.7rem; align-items:center}
+    .mobile-toggle{display:none}
+
+    /* Hero */
+    .hero{
+      padding: clamp(56px, 7vw, 96px) 0 24px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: clamp(18px, 3vw, 34px);
+      align-items:stretch;
+    }
+    .hero h1{
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height: 1.05;
+      margin: 14px 0 10px;
+      letter-spacing: -0.8px;
+    }
+    .hero p{
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+    .hero-actions{display:flex; gap:.8rem; flex-wrap:wrap; margin-top: 16px}
+    .stats{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; margin-top: 20px;
+    }
+    .stat{
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.55);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .stat b{display:block; font-size:1.1rem}
+    .stat span{color:var(--muted); font-size:.92rem}
+
+    .hero-card{
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(17,24,39,.78), rgba(17,24,39,.45));
+      border-radius: calc(var(--radius) + 8px);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-20%;
+      background:
+        radial-gradient(circle at 25% 15%, rgba(139,92,246,.35), transparent 45%),
+        radial-gradient(circle at 90% 70%, rgba(34,197,94,.18), transparent 55%);
+      filter: blur(12px);
+      opacity:.9;
+    }
+    .hero-card > *{position:relative}
+    .hero-card h3{margin:0 0 10px; letter-spacing:.2px}
+    .pill{
+      display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0 14px;
+    }
+    .pill span{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      padding: .45rem .65rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight:600; font-size:.9rem;
+    }
+    .hours{
+      display:grid; grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .row{
+      display:flex; justify-content:space-between; gap:12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--border);
+      color: var(--muted);
+    }
+    .row b{color:var(--text); font-weight:700}
+
+    /* Sections */
+    section{padding: 54px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+      margin-bottom: 18px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: clamp(22px, 2.4vw, 30px);
+      letter-spacing: -0.3px;
+    }
+    .section-title p{margin:0; color:var(--muted); max-width: 60ch}
+    .grid{
+      display:grid; gap: 14px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .card{
+      border:1px solid var(--border);
+      background: rgba(17,24,39,.55);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card h3{margin:0 0 6px}
+    .card p{margin:0; color:var(--muted)}
+    .icon{
+      width:42px; height:42px; border-radius: 14px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .span-4{grid-column: span 4}
+    .span-6{grid-column: span 6}
+    .span-7{grid-column: span 7}
+    .span-5{grid-column: span 5}
+    .span-12{grid-column: span 12}
+
+    /* Prices */
+    .price-list{display:grid; gap:12px}
+    .price{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+    }
+    .price small{display:block; color:var(--muted); margin-top:2px}
+    .price b{font-size:1.05rem}
+    .price em{
+      font-style:normal; font-weight:800;
+      background: linear-gradient(135deg, rgba(139,92,246,1), rgba(34,197,94,.85));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      white-space:nowrap;
+    }
+
+    /* Gallery placeholders */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .shot{
+      grid-column: span 3;
+      border-radius: 18px;
+      border:1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        radial-gradient(circle at 30% 25%, rgba(139,92,246,.28), transparent 55%),
+        radial-gradient(circle at 70% 75%, rgba(34,197,94,.18), transparent 55%);
+      min-height: 140px;
+      position:relative;
+      overflow:hidden;
+    }
+    .shot:after{
+      content:"Foto";
+      position:absolute; left:12px; bottom:10px;
+      font-weight:700; color: rgba(229,231,235,.7);
+      border:1px solid var(--border);
+      background: rgba(7,10,18,.35);
+      padding: .25rem .55rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Form */
+    form{display:grid; gap:10px}
+    .field{display:grid; gap:6px}
+    label{font-weight:700; font-size:.95rem}
+    input, textarea, select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, textarea:focus, select:focus{border-color: rgba(139,92,246,.6)}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+
+    /* Footer */
+    footer{
+      padding: 34px 0 48px;
+      border-top:1px solid var(--border);
+      background: rgba(7,10,18,.35);
+    }
+    .footer-grid{
+      display:grid; gap:14px;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      align-items:start;
+    }
+    .mini{color:var(--muted); font-size:.95rem}
+    .links{display:grid; gap:8px}
+    .links a{color:var(--muted); text-decoration:none}
+    .links a:hover{color:var(--text); text-decoration:underline}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr}
+      .stats{grid-template-columns: repeat(3, 1fr)}
+      .span-4{grid-column: span 6}
+      .shot{grid-column: span 6}
+      .footer-grid{grid-template-columns: 1fr}
+    }
+    @media (max-width: 720px){
+      nav ul{display:none}
+      .mobile-toggle{display:inline-flex}
+      .stats{grid-template-columns: 1fr}
+      .span-4,.span-6,.span-7,.span-5{grid-column: span 12}
+      .shot{grid-column: span 12}
+      .two{grid-template-columns: 1fr}
+    }
+    /* Smooth scroll */
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Startseite">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <strong>Modern Friseur</strong><br />
+            <span style="color:var(--muted); font-size:.9rem;">Cut • Color • Style</span>
+          </div>
+        </a>
+
+        <nav aria-label="Hauptnavigation">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#preise">Preise</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-right">
+          <a class="btn" href="tel:+491234567890" aria-label="Anrufen">📞 Anrufen</a>
+          <a class="btn primary" href="#kontakt" aria-label="Termin buchen">✨ Termin</a>
+          <button class="btn mobile-toggle" type="button" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" style="display:none; padding-bottom: 12px;">
+        <div class="card" style="padding:10px;">
+          <div class="links" style="grid-auto-rows:min-content;">
+            <a href="#services" onclick="toggleMenu()">Services</a>
+            <a href="#preise" onclick="toggleMenu()">Preise</a>
+            <a href="#team" onclick="toggleMenu()">Team</a>
+            <a href="#galerie" onclick="toggleMenu()">Galerie</a>
+            <a href="#kontakt" onclick="toggleMenu()">Kontakt</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="badge"><span class="dot" aria-hidden="true"></span> Heute freie Slots — sichere dir deinen Termin</div>
+            <h1>Dein Look. <br/>Modern. Präzise. Du.</h1>
+            <p>
+              Willkommen bei <strong>Modern Friseur</strong>: saubere Schnitte, moderne Colorationen und Styling,
+              das zu dir passt — in entspannter Atmosphäre.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#kontakt">Termin anfragen</a>
+              <a class="btn" href="#preise">Preise ansehen</a>
+            </div>
+
+            <div class="stats" aria-label="Highlights">
+              <div class="stat">
+                <b>4.9★</b>
+                <span>Bewertungen</span>
+              </div>
+              <div class="stat">
+                <b>30–45 min</b>
+                <span>Ø Haarschnitt</span>
+              </div>
+              <div class="stat">
+                <b>100% Style</b>
+                <span>Finish & Beratung</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Kurzübersicht">
+            <h3>Quick Info</h3>
+            <div class="pill" aria-label="Spezialisierungen">
+              <span>Fade</span><span>Balayage</span><span>Keratin</span><span>Men’s Grooming</span><span>Bridal</span>
+            </div>
+
+            <div class="hours">
+              <div class="row"><span>📍 Standort</span><b>Berlin • Mitte</b></div>
+              <div class="row"><span>🕒 Heute</span><b>10:00–19:00</b></div>
+              <div class="row"><span>⚡ Express</span><b>Walk-ins möglich</b></div>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top: 14px; flex-wrap:wrap;">
+              <a class="btn" href="https://maps.google.com" target="_blank" rel="noreferrer">🗺️ Route</a>
+              <a class="btn" href="mailto:hello@modernfriseur.de">✉️ Mail</a>
+              <a class="btn" href="#galerie">🖼️ Looks</a>
+            </div>
+            <p class="mini" style="margin-top: 12px;">
+              Tipp: Ersetze „Berlin • Mitte“ und Öffnungszeiten mit deinen echten Daten.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Services</h2>
+            <p>Beratung + Technik + Finish. Wir nehmen uns Zeit für Details — für einen Look, der lange hält.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card span-4">
+            <div class="icon" aria-hidden="true">✂️</div>
+            <h3>Cut & Styling</h3>
+            <p>Präzisionsschnitt, Föhnstyling, Produktberatung.</p>
+          </div>
+          <div class="card span-4">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <h3>Color & Balayage</h3>
+            <p>Natürliche Verläufe, Glossing, Toner & Pflege.</p>
+          </div>
+          <div class="card span-4">
+            <div class="icon" aria-hidden="true">🧼</div>
+            <h3>Care & Treatments</h3>
+            <p>Repair, Keratin, Kopfhautpflege, Detox.</p>
+          </div>
+          <div class="card span-6">
+            <div class="icon" aria-hidden="true">🧔</div>
+            <h3>Men’s Grooming</h3>
+            <p>Fade, Beard Trim, Konturen, Hot Towel.</p>
+          </div>
+          <div class="card span-6">
+            <div class="icon" aria-hidden="true">💍</div>
+            <h3>Event & Bridal</h3>
+            <p>Hochsteckfrisuren, Probetermin, Make-up Kooperation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preise">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Preise</h2>
+            <p>Transparente Preise — abhängig von Haarlänge und Aufwand. (Beispiele, bitte anpassen.)</p>
+          </div>
+          <a class="btn" href="#kontakt">Preis anfragen</a>
+        </div>
+
+        <div class="grid">
+          <div class="card span-6">
+            <h3>Cut</h3>
+            <div class="price-list">
+              <div class="price">
+                <div>
+                  <b>Damen Cut</b>
+                  <small>Waschen + Schneiden + Styling</small>
+                </div>
+                <em>ab 49 €</em>
+              </div>
+              <div class="price">
+                <div>
+                  <b>Herren Cut</b>
+                  <small>Classic / Modern</small>
+                </div>
+                <em>ab 32 €</em>
+              </div>
+              <div class="price">
+                <div>
+                  <b>Fade + Beard</b>
+                  <small>Konturen + Pflege</small>
+                </div>
+                <em>ab 45 €</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="card span-6">
+            <h3>Color</h3>
+            <div class="price-list">
+              <div class="price">
+                <div>
+                  <b>Ansatzfarbe</b>
+                  <small>inkl. Toner</small>
+                </div>
+                <em>ab 55 €</em>
+              </div>
+              <div class="price">
+                <div>
+                  <b>Balayage</b>
+                  <small>inkl. Glossing</small>
+                </div>
+                <em>ab 149 €</em>
+              </div>
+              <div class="price">
+                <div>
+                  <b>Treatment</b>
+                  <small>Repair / Keratin</small>
+                </div>
+                <em>ab 25 €</em>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mini" style="margin-top:12px;">
+          Hinweis: „ab“-Preise sind üblich. Für feste Preise kannst du hier konkrete Pakete eintragen.
+        </p>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Team</h2>
+            <p>Ersetze die Namen und Rollen — oder sag mir deine echten Teamdaten, dann trage ich alles ein.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card span-4">
+            <div class="icon" aria-hidden="true">👩‍🎨</div>
+            <h3>Alex</h3>
+            <p>Color Expert • Balayage • Glossing</p>
+          </div>
+          <div class="card span-4">
+            <div class="icon" aria-hidden="true">🧑‍✂️</div>
+            <h3>Sam</h3>
+            <p>Senior Stylist • Precision Cuts • Styling</p>
+          </div>
+          <div class="card span-4">
+            <div class="icon" aria-hidden="true">🧔‍♂️</div>
+            <h3>Jamie</h3>
+            <p>Barber • Fade • Beard • Hot Towel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Galerie</h2>
+            <p>Platzhalter-Kacheln — du kannst später echte Bilder einsetzen (z. B. in der .shot als background-image).</p>
+          </div>
+          <a class="btn" href="#kontakt">Look anfragen</a>
+        </div>
+
+        <div class="gallery" aria-label="Galerie">
+          <div class="shot" role="img" aria-label="Galeriebild 1"></div>
+          <div class="shot" role="img" aria-label="Galeriebild 2"></div>
+          <div class="shot" role="img" aria-label="Galeriebild 3"></div>
+          <div class="shot" role="img" aria-label="Galeriebild 4"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Kontakt & Termin</h2>
+            <p>Das Formular ist Frontend-only. Wenn du willst, kann ich dir auch eine Version mit echter E-Mail-Übermittlung bauen.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card span-7">
+            <h3>Termin anfragen</h3>
+            <form onsubmit="return fakeSubmit(event)">
+              <div class="two">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" autocomplete="name" required placeholder="Max Mustermann" />
+                </div>
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" name="phone" autocomplete="tel" required placeholder="+49 …" />
+                </div>
+              </div>
+
+              <div class="two">
+                <div class="field">
+                  <label for="service">Service</label>
+                  <select id="service" name="service">
+                    <option>Cut & Styling</option>
+                    <option>Color / Balayage</option>
+                    <option>Men’s Grooming</option>
+                    <option>Treatment</option>
+                    <option>Event / Bridal</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="date">Wunschtermin</label>
+                  <input id="date" name="date" type="date" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="msg">Nachricht</label>
+                <textarea id="msg" name="msg" placeholder="Kurz beschreiben (Haarlänge, Wunschfarbe, etc.)"></textarea>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                <button class="btn primary" type="submit">Anfrage senden</button>
+                <a class="btn" href="tel:+491234567890">Direkt anrufen</a>
+                <span id="formStatus" class="mini" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="card span-5">
+            <h3>Infos</h3>
+            <div class="price-list" style="margin-top:10px;">
+              <div class="row"><span>📍 Adresse</span><b>Musterstraße 12</b></div>
+              <div class="row"><span>🏙️ Stadt</span><b>10115 Berlin</b></div>
+              <div class="row"><span>✉️ E-Mail</span><b>hello@modernfriseur.de</b></div>
+              <div class="row"><span>📞 Telefon</span><b>+49 123 4567890</b></div>
+            </div>
+
+            <div class="card" style="margin-top:12px; padding:12px;">
+              <h3 style="margin:0 0 8px;">Öffnungszeiten</h3>
+              <div class="price-list">
+                <div class="price"><div><b>Mo–Fr</b><small>Regulär</small></div><em>10–19</em></div>
+                <div class="price"><div><b>Sa</b><small>Termine</small></div><em>10–16</em></div>
+                <div class="price"><div><b>So</b><small>Ruhetag</small></div><em>—</em></div>
+              </div>
+            </div>
+
+            <p class="mini" style="margin-top:12px;">
+              Map: Du kannst hier auch einen Google-Maps Embed einfügen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <div class="logo" aria-hidden="true" style="width:34px;height:34px;border-radius:12px"></div>
+            <strong>Modern Friseur</strong>
+          </div>
+          <p class="mini" style="margin-top:10px;">
+            Moderne Schnitte & Colorationen. Minimalistisches Design. Maximaler Style.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 10px;">
+            <a class="btn" href="#top">⬆️ Nach oben</a>
+            <a class="btn" href="#kontakt">✨ Termin</a>
+          </div>
+        </div>
+
+        <div>
+          <strong>Links</strong>
+          <div class="links" style="margin-top:10px;">
+            <a href="#services">Services</a>
+            <a href="#preise">Preise</a>
+            <a href="#team">Team</a>
+            <a href="#galerie">Galerie</a>
+          </div>
+        </div>
+
+        <div>
+          <strong>Rechtliches</strong>
+          <div class="links" style="margin-top:10px;">
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+          </div>
+          <p class="mini" style="margin-top:10px;">© <span id="year"></span> Modern Friseur</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mini JS: Mobile menu + fake form submit
+    function toggleMenu(){
+      const el = document.getElementById("mobileMenu");
+      el.style.display = (el.style.display === "none" || !el.style.display) ? "block" : "none";
+    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function fakeSubmit(e){
+      e.preventDefault();
+      const status = document.getElementById("formStatus");
+      status.textContent = "✅ Anfrage gespeichert (Demo). Für echte Übermittlung: sag mir, ob du E-Mail oder WhatsApp willst.";
+      return false;
+    }
+  </script>
+</body>
+</html>
